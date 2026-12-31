@@ -1,0 +1,163 @@
+/* 학년 색은 학교에서 학년을 구분하는 명찰 색에서 가져왔다. */
+:root {
+  --ink: #1d2b3a;
+  --muted: #566577;
+  --ground: #e8edf1;
+  --paper: #ffffff;
+  --line: #c9d2da;
+  --alert: #a62b1f;
+  --grade-1: #1f7a4d;
+  --grade-2: #2459b3;
+  --grade-3: #8a2f62;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--ground);
+  color: var(--ink);
+  font: 16px/1.55 'Apple SD Gothic Neo', 'Malgun Gothic', '맑은 고딕', 'Noto Sans KR', sans-serif;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+h1, h2, p, ul { margin: 0; }
+
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--grade-2); outline-offset: 2px; }
+
+.top { padding: 32px 32px 24px; }
+.top h1 { font-size: 28px; line-height: 1.25; letter-spacing: -0.03em; font-weight: 800; }
+.top p { margin-top: 6px; color: var(--muted); }
+
+main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(320px, 400px) minmax(0, 1fr);
+  gap: 24px;
+  padding: 0 32px 32px;
+}
+
+[data-grade='1'] { --grade: var(--grade-1); }
+[data-grade='2'] { --grade: var(--grade-2); }
+[data-grade='3'] { --grade: var(--grade-3); }
+
+.inputs { display: flex; flex-direction: column; gap: 12px; }
+
+/* 명찰처럼 색 바탕에 학년을 크게 쓴다. */
+.slot {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  min-height: 128px;
+  background: var(--paper);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.slot h2 {
+  display: grid;
+  place-items: center;
+  background: var(--grade);
+  color: #fff;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.slot.is-over { outline: 3px dashed var(--grade); outline-offset: 2px; }
+.slot-body { padding: 14px 16px; display: flex; flex-direction: column; justify-content: center; }
+.slot-file { font-weight: 700; }
+.slot-file:empty { display: none; }
+.slot-message { color: var(--muted); }
+.slot[data-status='error'] .slot-message { color: var(--alert); }
+
+.slot-issues { margin-top: 6px; font-size: 14px; }
+.slot-issues summary { color: var(--alert); font-weight: 700; cursor: pointer; }
+.slot-issues ul { padding: 6px 0 0 18px; max-height: 180px; overflow: auto; }
+
+.slot-actions { display: flex; gap: 8px; margin-top: 10px; }
+.slot-actions button { padding: 5px 12px; background: none; border: 1px solid var(--line); border-radius: 4px; font-size: 14px; }
+.slot-actions .slot-pick { border-color: var(--grade); color: var(--grade); font-weight: 700; }
+.slot-actions button:hover { background: var(--ground); }
+
+.save { margin-top: 8px; }
+.save button {
+  width: 100%;
+  padding: 14px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 800;
+}
+.save button:hover:enabled { background: #30455b; }
+.save button:disabled { background: #cbd4dc; color: #566577; cursor: not-allowed; }
+.save p { margin-top: 8px; color: var(--muted); font-size: 14px; }
+
+.sheet { display: flex; flex-direction: column; min-width: 0; height: calc(100vh - 200px); min-height: 420px; }
+.sheet-scroll { flex: 1; overflow: auto; background: var(--paper); border: 1px solid var(--line); }
+.sheet table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 15px; font-variant-numeric: tabular-nums; }
+.sheet th, .sheet td { padding: 4px 10px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+.sheet td:nth-child(2), .sheet thead th:nth-child(2) { text-align: left; }
+.sheet thead { position: sticky; top: 0; z-index: 1; }
+.sheet thead th { background: var(--paper); font-weight: 700; }
+.sheet thead .letters th:nth-child(n) { background: var(--ground); color: var(--muted); font-weight: 400; text-align: center; }
+.sheet tr > th:first-child { width: 52px; background: var(--ground); color: var(--muted); font-weight: 400; text-align: center; }
+.sheet tbody tr > th:first-child { box-shadow: inset 5px 0 0 var(--grade, transparent); }
+.sheet td.missing { background: #fbe6e3; color: var(--alert); font-weight: 700; }
+#sheet-empty { padding: 72px 24px; text-align: center; color: var(--muted); }
+.sheet-tab {
+  align-self: flex-start;
+  margin-left: 52px;
+  padding: 4px 18px 6px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-top: 0;
+  border-radius: 0 0 5px 5px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+#guide-open { margin-top: 10px; padding: 5px 12px; background: var(--paper); border: 1px solid var(--line); border-radius: 4px; font-size: 14px; font-weight: 700; }
+#guide-open:hover { background: var(--ground); }
+
+#guide {
+  width: min(560px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  padding: 24px 28px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+}
+#guide::backdrop { background: rgb(29 43 58 / 0.55); }
+.guide-head { display: flex; justify-content: space-between; align-items: baseline; color: var(--muted); }
+.guide-head h2 { font-size: 16px; }
+.guide-step { min-height: 236px; padding-top: 12px; }
+.guide-step h3 { margin: 0 0 14px; font-size: 21px; line-height: 1.35; letter-spacing: -0.02em; }
+.guide-step ol { margin: 0 0 14px; padding-left: 24px; }
+.guide-step li { margin-bottom: 6px; }
+.guide-step > p:last-child { color: var(--muted); }
+.guide-step .guide-path { margin-bottom: 14px; padding: 8px 12px; background: var(--ground); border-radius: 4px; font-weight: 700; }
+.guide-actions { display: flex; gap: 8px; margin-top: 16px; }
+.guide-actions button { padding: 9px 18px; background: none; border: 1px solid var(--line); border-radius: 4px; font-weight: 700; }
+.guide-actions button:hover { background: var(--ground); }
+#guide-close { margin-right: auto; }
+.guide-actions #guide-next { background: var(--ink); border-color: var(--ink); color: #fff; }
+.guide-actions #guide-next:hover { background: #30455b; }
+
+noscript { padding: 0 32px 32px; color: var(--alert); }
+
+@media (max-width: 860px) {
+  .top { padding: 24px 16px 18px; }
+  .top h1 { font-size: 24px; }
+  main { grid-template-columns: minmax(0, 1fr); padding: 0 16px 24px; }
+  .sheet { height: 70vh; }
+  .sheet th, .sheet td { padding: 4px 7px; }
+  .sheet tr > th:first-child { width: 42px; }
+  .slot-actions button { padding: 9px 14px; }
+}
